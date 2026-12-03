@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={The minimum volume of a polycube with pentomino faces}]{hyperref}
+\graphicspath{{../assets/}{assets/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{\vspace{-1em}The minimum volume of a polycube\\with pentomino faces}
+\author{Yusuke Saito}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+George Sicherman's 2014 minimum-volume problem asks for the smallest
+polycube with prescribed face areas. For the singleton area set
+$\{5\}$, his published construction has volume $25$. We prove that
+this is the minimum and that every minimizer is congruent to his
+five-layer prism over the X pentomino. The lower bound follows from
+divisibility of coordinate slices. Uniqueness reduces to a table of
+eight planar sections, giving a proof independent of computer search.
+\end{abstract}
+
+\section{The problem and the construction}
+A polycube is a finite collection of unit cubes on the cubic lattice,
+connected through square faces. A face of its boundary is a maximal
+edge-connected patch of exposed unit squares in one plane with the same
+outward normal. Its area is its number of unit squares. A face of area
+five is therefore a pentomino. In June 2014, Erich Friedman's
+\emph{Math Magic} published Sicherman's question about the least volume
+for prescribed face areas and listed a volume-$25$ construction by
+Sicherman for area five \cite{mathmagic}.
+
+\begin{theorem}\label{thm:main}
+If every face of a polycube has area five, its volume is at least $25$.
+Equality holds precisely for the prism obtained by stacking five copies
+of the X pentomino, up to lattice isometry.
+\end{theorem}
+
+For an explicit construction, let $D=\{(0,0),(1,0),(-1,0),(0,1),(0,-1)\}$.
+Take the cubes with lower corners in $D\times\{0,1,2,3,4\}$.
+The two ends have area five. Each of the twelve straight runs of the
+boundary of $D$ is one unit long, so each lateral face is a
+$1\times5$ rectangle. There are $25$ cubes and fourteen faces.
+\begin{figure}[ht]
+\centering\includegraphics[width=.85\linewidth]{cross-prism.pdf}
+\caption{Sicherman's prism. The two ends and all twelve lateral faces
+have area five. Thin lines indicate unit squares.}
+\end{figure}
+
+\newpage
+\section{Slice divisibility and the lower bound}
+Fix one coordinate axis. Write $L_i\subset\mathbb Z^2$ for the
+footprints of the cubes in layer $i$, with empty layers just outside
+the solid. The span along the chosen axis is the number of layers
+between its extremes, inclusive. Face-connectivity implies that every
+one of those layers is nonempty, and that consecutive nonempty
+layers intersect: a path joining the two ends must cross every cut.
+
+\begin{lemma}\label{lem:div}
+If every face has area $a$, then $\card{L_i\setminus L_{i+1}}$,
+$\card{L_{i+1}\setminus L_i}$, and $\card{L_i}$ are divisible by $a$.
+Two consecutive layers of size $a$ are equal. A layer of size $a$
+next to a larger layer is contained in it.
+\end{lemma}
+\begin{proof}
+On a plane separating layers, the two differences are the exposed
+squares with opposite normals. Each difference is partitioned into
+faces of area $a$. Their signed difference is
+$\card{L_i}-\card{L_{i+1}}$, so the slice sizes are constant modulo
+$a$ and an exterior empty slice has size zero. If $\card{L_i}=a$ and
+$L_j$ is a neighboring nonempty slice, their overlap is nonempty, so
+$\card{L_i\setminus L_j}<a$. Divisibility forces this difference to
+be empty.
+\end{proof}
+
+Call a solid a coordinate prism if all of its nonempty layers coincide
+in at least one coordinate direction. Its volume is the base area
+times the length. A lateral face of a prism of length $h$ is a boundary
+run of its base extruded through $h$ layers; its area is a multiple
+of $h$.
+\begin{corollary}\label{cor:bound}
+A polycube whose faces all have area $a$ and which is not a coordinate
+prism has volume at least $a(1+\lceil\sqrt{2a}\rceil)$.
+\end{corollary}
+\begin{proof}
+In each direction some layer has size at least $2a$; otherwise all
+layers have size $a$ and coincide by Lemma~\ref{lem:div}.
+If $M$ is the largest span, each layer has area at most $M^2$, whence
+$M\ge\lceil\sqrt{2a}\rceil$. Along a direction of span $M$ one layer
+has at least $2a$ cubes and each of the other $M-1$ has at least $a$.
+\end{proof}
+
+For $a=5$ this gives $V\ge25$ for every nonprism. In a prism with length
+$h$, the connected base is an end face and has five cells. The lateral
+faces give $h\mid5$. If $h=1$, every straight boundary run would have
+length five. In particular the base would span at least five units in
+both directions. But for any connected $k$-cell planar set of width $w$
+and height $b$, one has $w+b\le k+1$: order the cells along a growing
+spanning tree and note that each new cell increases at most one span by
+one. Thus $h=5$ and the volume is $25$.
+
+Every boundary run of this five-cell base now has length one. Such
+planar sets are called unitary polyominoes. Sicherman's catalogue
+records just one with five cells \cite{unitary}. To see this directly, if its
+width were at most two, any vertical pair of adjacent cells would give
+a boundary run of length at least two on an outer side. In the absence
+of a vertical pair the base is one row, which also has a long run.
+Thus both spans are at least three. Their sum is at most six, so the
+base spans a $3\times3$ square. All four corner cells of this square
+are empty: an occupied corner would have to meet a neighbor along one
+of its two outer sides, giving a long run. The remaining five cells
+form exactly the X. It remains to exclude a nonprismatic minimizer.
+
+\newpage
+\section{The equality case for nonprisms}
+Suppose that a nonprism of volume $25$ exists. A layer of size at least
+ten in the direction of maximum span $M$ gives $25\ge5(M+1)$, and
+$M^2\ge10$, so $M=4$. That layer fits into the other two spans, whose
+product is at least ten. Thus two spans are four and the third is three
+or four. Label the two length-four coordinates $x,z$.
+
+Along either length-four axis the four layer sizes are $5,5,5,10$ in
+some order. The layer of size ten cannot be at an end. If it were,
+the other three layers would be the same pentomino, contained in the
+large layer by Lemma~\ref{lem:div}. The large layer would be the whole
+projection of a connected solid, hence connected, and consequently an
+end face of area ten. By reversing $x$ and $z$ independently, we may
+therefore arrange that their layer sizes, at indices $0,1,2,3$, are
+\[
+g=(5,10,5,5).
+\]
+In either axis the outer layers are contained in layer 1, and layers
+2 and 3 are identical.
+
+\paragraph{The planar sections.}
+At any fixed $y$, view the occupied cells in the $(x,z)$-plane as four
+rows indexed by $x$. Each nonempty row contains column 1, and columns
+2 and 3 occur together. The possible row sets are
+\[
+\varnothing,\quad\{1\},\quad\{0,1\},\quad\{1,2,3\},\quad\{0,1,2,3\}.
+\]
+The four rows are $P,Q,R,R$ with $P,R\subseteq Q$. In particular, each
+section is connected: every occupied cell can move within its row to
+column 1 and then within that column to row 1. Its areas of
+interest and their row and column sums are listed below, writing each
+four-entry vector as a string of digits. To obtain the table, choose
+$Q$ from the five row sets, choose $P,R\subseteq Q$ from the same
+list, and impose $|P|+|Q|+2|R|$ equal to the desired area.
+The row sets have distinct sizes, so the row sums determine the section.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Area & (row sums, column sums)\\\midrule
+5  & $(1400,1211),\ (1211,1400),\ (0311,0311)$\\
+10 & $(4411,2422),\ (2422,4411),\ (1333,0433),\ (0433,1333)$\\
+15 & $(3444,3444)$\\\bottomrule
+\end{tabular}
+\end{center}
+If the $y$-span is four, orient it to put the large section second,
+and write its sections as $A,B,C,C$ of areas $5,10,5,5$. For row sums
+$r$ the margin equation is $r(A)+r(B)+2r(C)=g$. Of the nine choices
+for $r(A),r(C)$ in the first table row, only $r(A)=r(C)=1211$ yields
+an allowed $r(B)$, namely $2422$. The same test for columns forces
+both margins of $A$ to be $1211$, absent from the table.
+
+If the $y$-span is three, its two end sections are connected faces,
+each of area five. Its middle section $B$ has area fifteen, hence is
+the full square except cell $(0,0)$. The end sections must have row
+sums adding to $g-(3,4,4,4)=(2,6,1,1)$. The only pair is $1400$ and
+$1211$. Let $A$ have row sums $1400$. Then $B\setminus A$ consists of
+two cells in row 0 and all eight cells in rows 2 and 3. These disconnected
+components are faces of areas two and eight on the separating plane,
+a contradiction. This excludes both nonprism cases and proves
+Theorem~\ref{thm:main}.
+
+\small
+\begin{thebibliography}{1}
+\bibitem{mathmagic} E. Friedman, ed. \emph{Problem of the Month, June
+2014}. Problem and area-five construction by G. Sicherman.
+\href{https://erich-friedman.github.io/mathmagic/0614.html}{Math Magic, June 2014}.
+\bibitem{unitary} G. Sicherman. \href{https://sicherman.net/nunitary/nunitary.html}{\emph{Catalogue of Unitary Polyominoes}}. Revised May 1, 2023.
+\end{thebibliography}
+\end{document}

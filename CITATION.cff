@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "To cite this preprint and its computational certificates, use the metadata below."
+type: software
+title: "The minimum volume of a polycube with pentomino faces"
+authors:
+  - given-names: Yusuke
+    family-names: Saito
+date-released: 2026-12-04
+repository-code: "https://github.com/retortpasta/pentomino-faced-polycubes"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "The minimum volume of a polycube with pentomino faces"
+  authors:
+    - given-names: Yusuke
+      family-names: Saito
+  year: 2026
+  url: "https://github.com/retortpasta/pentomino-faced-polycubes/blob/main/paper/main.pdf"
